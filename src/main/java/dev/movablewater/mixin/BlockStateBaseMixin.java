@@ -25,7 +25,7 @@ public abstract class BlockStateBaseMixin {
 	private void movablewater$pushWaterSources(CallbackInfoReturnable<PushReaction> cir) {
 		BlockState self = (BlockState) (Object) this;
 		if (self.is(Blocks.WATER) && self.getValue(LiquidBlock.LEVEL) == 0) {
-			cir.setReturnValue(PushReaction.NORMAL);
+			cir.setReturnValue(Blocks.STONE.defaultBlockState().getPistonPushReaction());
 		}
 	}
 }
